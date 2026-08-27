@@ -1,288 +1,367 @@
-# SIEM-Lite
+# 🛡️ SIEM-Lite
 
-> A modern Security Information and Event Management (SIEM) platform built with **Spring Boot**, **React**, and **TypeScript**.
+### Lightweight Security Information & Event Management Platform
 
----
+<p align="center">
+  <strong>Detect • Analyze • Investigate • Respond</strong>
+</p>
 
-## Overview
+<p align="center">
+  A lightweight SIEM platform for security log analysis, threat detection, alert management, IOC investigation, and security monitoring.
+</p>
 
-SIEM-Lite simulates the core workflow of a modern Security Operations Center (SOC), demonstrating how raw security logs are transformed into actionable intelligence through parsing, detection rules, threat intelligence enrichment, alert generation, incident correlation, and analyst workflows.
+<p align="center">
 
-The project is a practical cybersecurity portfolio application inspired by enterprise SIEM platforms such as Microsoft Sentinel, Splunk Enterprise Security, IBM QRadar, and Elastic Security. Rather than focusing on log storage alone, SIEM-Lite emphasizes the complete detection pipeline — from ingestion through investigation — while providing a clean, responsive web interface for analysts.
+![Java](https://img.shields.io/badge/Java-17-orange?style=for-the-badge\&logo=openjdk)
 
----
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen?style=for-the-badge\&logo=springboot)
 
-## Table of Contents
+![React](https://img.shields.io/badge/React-TypeScript-blue?style=for-the-badge\&logo=react)
 
-- [Features](#features)
-- [Technology Stack](#technology-stack)
-- [Architecture](#architecture)
-- [Detection Pipeline](#detection-pipeline)
-- [Screenshots](#screenshots)
-- [Getting Started](#getting-started)
-- [Detection Rules](#detection-rules)
-- [MITRE ATT&CK Integration](#mitre-attck-integration)
-- [Threat Intelligence](#threat-intelligence)
-- [Supported Log Formats](#supported-log-formats)
-- [Future Improvements](#future-improvements)
-- [Acknowledgments](#acknowledgments)
-- [License](#license)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-blue?style=for-the-badge\&logo=postgresql)
+
+![Docker](https://img.shields.io/badge/Docker-Containerized-blue?style=for-the-badge\&logo=docker)
+
+</p>
 
 ---
 
-## Features
+## 📌 About the Project
 
-### Authentication & Security
+**SIEM-Lite** is a cybersecurity monitoring platform designed to demonstrate the core functionality of a Security Information and Event Management system.
 
-- JWT-based authentication with Spring Security
-- Protected REST API endpoints
+The system processes security logs, identifies suspicious activities using detection rules, generates alerts, assigns severity levels, and provides security analysts with tools to investigate events, incidents, and Indicators of Compromise (IOCs).
 
-### Log Ingestion
-
-- Single and bulk log ingestion
-- Guided detection scenarios for rapid demonstrations
-- Custom `.txt` log file support
-- Automatic log parsing and normalization
-
-### Detection Engine
-
-- Failed Login and Successful Login detection
-- Brute Force and Aggressive Brute Force detection
-- Password Spray and Account Compromise detection
-- Privilege Escalation detection
-- Port Scan detection
-- IOC Match detection
-
-### Threat Intelligence
-
-- Indicator of Compromise database
-- Automatic IOC matching
-- Threat source attribution
-- Malware family tracking
-- Confidence scoring
-
-### Alert Management
-
-- Risk scoring and severity classification
-- MITRE ATT&CK mapping
-- Analyst assignment
-- Status tracking
-- Investigation notes
-
-### Incident Management
-
-- Automatic alert correlation into incidents
-- Incident tracking
-- Analyst workflow support
-
-### Dashboard
-
-- Security event, alert, and incident metrics
-- Severity and event type distribution charts
-- MITRE ATT&CK and threat intelligence breakdowns
-- Recent activity feed
-
-### Audit Logging
-
-- Analyst action history
-- Investigation audit trail
+It provides a simplified **SOC-style security dashboard** for monitoring and investigation.
 
 ---
 
-## Technology Stack
+## ✨ Key Features
+
+### 📥 Log Ingestion
+
+* Accept security logs through the application
+* Parse incoming log data
+* Extract important security fields
+* Store security events for investigation
+
+### 🔍 Threat Detection
+
+The detection engine analyzes events against predefined security rules.
+
+Examples include:
+
+* Brute-force login attempts
+* Multiple authentication failures
+* Suspicious account activity
+* Privilege escalation
+* Unauthorized access
+* Suspicious processes
+* Threat indicators
+
+### 🚨 Alert Management
+
+When suspicious behavior matches a detection rule, SIEM-Lite generates an alert.
+
+Each alert can contain:
+
+* Alert ID
+* Alert type
+* Description
+* Severity
+* Source IP
+* Username
+* Timestamp
+* Detection information
+* MITRE ATT&CK mapping
+
+### 🔥 Alert Severity
+
+SIEM-Lite categorizes alerts based on potential risk:
+
+| Severity    | Meaning                                        |
+| ----------- | ---------------------------------------------- |
+| 🟢 LOW      | Low-risk or informational activity             |
+| 🟡 MEDIUM   | Suspicious activity requiring investigation    |
+| 🟠 HIGH     | Strong indication of malicious activity        |
+| 🔴 CRITICAL | Severe activity indicating possible compromise |
+
+Severity can be influenced by factors such as event type, frequency, user privileges, and attack behavior.
+
+---
+
+## 🎯 IOC Management
+
+SIEM-Lite supports **Indicators of Compromise (IOCs)** to help security analysts investigate suspicious activity.
+
+Examples:
+
+* 🌐 IP addresses
+* 🔐 File hashes
+* 🔗 Domains
+* 🌍 URLs
+* 📁 File paths
+* ⚙️ Suspicious processes
+
+IOCs can be used to identify and investigate potentially malicious activity.
+
+---
+
+## 🧠 MITRE ATT&CK
+
+Detected security activities can be associated with **MITRE ATT&CK techniques**.
+
+Example mappings:
+
+| Activity             | Technique |
+| -------------------- | --------- |
+| Brute Force          | T1110     |
+| Valid Accounts       | T1078     |
+| Privilege Escalation | T1068     |
+| Command Execution    | T1059     |
+
+This helps analysts understand the possible attack behavior behind an alert.
+
+---
+
+# 🔄 SIEM-Lite Workflow
+
+```text
+              ┌─────────────────┐
+              │   Security Logs │
+              └────────┬────────┘
+                       │
+                       ▼
+              ┌─────────────────┐
+              │  Log Ingestion  │
+              └────────┬────────┘
+                       │
+                       ▼
+              ┌─────────────────┐
+              │   Log Parser    │
+              └────────┬────────┘
+                       │
+                       ▼
+              ┌─────────────────┐
+              │ Detection Engine│
+              └────────┬────────┘
+                       │
+             ┌─────────┴─────────┐
+             ▼                   ▼
+      ┌──────────────┐    ┌──────────────┐
+      │ Detection    │    │ IOC Matching │
+      │    Rules     │    │              │
+      └──────┬───────┘    └──────┬───────┘
+             │                   │
+             └─────────┬─────────┘
+                       ▼
+              ┌─────────────────┐
+              │ Alert Generation│
+              └────────┬────────┘
+                       │
+                       ▼
+              ┌─────────────────┐
+              │ Severity Rating │
+              └────────┬────────┘
+                       │
+                       ▼
+              ┌─────────────────┐
+              │ SOC Dashboard   │
+              └────────┬────────┘
+                       │
+                       ▼
+              ┌─────────────────┐
+              │ Investigation   │
+              └─────────────────┘
+```
+
+---
+
+# 🖥️ Dashboard
+
+The SIEM-Lite dashboard provides centralized visibility into security activity.
+
+### Dashboard includes:
+
+* 📊 Security event statistics
+* 🚨 Alert statistics
+* 🔥 Critical/High alert monitoring
+* 📈 Security trends
+* 🌐 Source IP information
+* 👤 Username activity
+* 🛡️ MITRE ATT&CK statistics
+* 🔎 IOC statistics
+
+---
+
+# 🔎 Security Investigation
+
+When an alert is generated, an analyst can investigate:
+
+```text
+Alert
+  ↓
+What happened?
+  ↓
+When did it happen?
+  ↓
+Who was involved?
+  ↓
+Which IP generated the event?
+  ↓
+Which detection rule triggered?
+  ↓
+What is the severity?
+  ↓
+Is there an IOC?
+  ↓
+Which MITRE ATT&CK technique?
+  ↓
+Investigate / Respond
+```
+
+---
+
+# 🏗️ Architecture
+
+```text
+┌─────────────────────────────┐
+│          Frontend           │
+│       React + TypeScript    │
+└──────────────┬──────────────┘
+               │ REST API
+               ▼
+┌─────────────────────────────┐
+│           Backend           │
+│       Spring Boot / Java    │
+├─────────────────────────────┤
+│ Controllers                 │
+│ Services                    │
+│ Detection Engine            │
+│ Log Parser                  │
+│ Correlation Engine          │
+│ Threat Intelligence         │
+│ Authentication              │
+└──────────────┬──────────────┘
+               │
+               ▼
+┌─────────────────────────────┐
+│         PostgreSQL          │
+│      Security Database      │
+└─────────────────────────────┘
+```
+
+---
+
+# 🛠️ Technology Stack
 
 ### Backend
 
-| Technology | Purpose |
-|---|---|
-| Java 21 | Runtime |
-| Spring Boot | Application framework |
-| Spring Security + JWT | Authentication |
-| Spring Data JPA + Hibernate | Data persistence |
-| H2 Database | In-memory database |
-| Maven | Build tool |
-| Swagger / OpenAPI | API documentation |
+* ☕ Java
+* 🌱 Spring Boot
+* 🔐 Spring Security
+* 🔑 JWT Authentication
+* 📡 REST APIs
+* 📖 OpenAPI / Swagger
 
 ### Frontend
 
-| Technology | Purpose |
-|---|---|
-| React + TypeScript | UI framework |
-| Vite | Build tooling |
-| Material UI | Component library |
-| Axios | HTTP client |
-| React Router | Client-side routing |
+* ⚛️ React
+* 📘 TypeScript
+* ⚡ Vite
+* 🎨 CSS
+
+### Database
+
+* 🐘 PostgreSQL
+
+### DevOps
+
+* 🐳 Docker
+* 📦 Docker Compose
+* 🔧 Maven
+* 🌳 Git / GitHub
 
 ---
 
-## Architecture
-
-SIEM-Lite follows a modular pipeline that transforms raw log data into actionable security incidents.
+# 📂 Project Structure
 
 ```text
-+----------------------+
-|    Log Sources       |
-| (SSH, Network, etc.) |
-+----------+-----------+
-           |
-           v
-+----------------------+
-|    Log Ingestion     |
-|  Single / Bulk Logs  |
-+----------+-----------+
-           |
-           v
-+----------------------+
-|     Log Parser       |
-+----------+-----------+
-           |
-           v
-+----------------------+
-|   Security Events    |
-+----------+-----------+
-           |
-           v
-+----------------------+
-|  Detection Engine    |
-+----------+-----------+
-           |
-           v
-+----------------------+
-| Threat Intelligence  |
-|    IOC Matching      |
-+----------+-----------+
-           |
-           v
-+----------------------+
-|   Alert Generation   |
-+----------+-----------+
-           |
-           v
-+----------------------+
-| Correlation Engine   |
-+----------+-----------+
-           |
-           v
-+----------------------+
-|      Incidents       |
-+----------+-----------+
-           |
-           v
-+----------------------+
-| Dashboard & Audit Log|
-+----------------------+
+SIEM-Lite/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── types/
+│   │
+│   └── package.json
+│
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/guty/siemlite/
+│   │   │
+│   │   └── resources/
+│   │
+│   └── test/
+│
+├── Dockerfile
+├── docker-compose.yml
+├── pom.xml
+├── siem-lite-openapi.json
+└── README.md
 ```
 
 ---
 
-## Detection Pipeline
+# 🚀 Getting Started
 
-Every log follows the same consistent processing flow, ensuring complete traceability from the original log entry through analyst investigation.
-
-```text
-Raw Log
-   ↓
-Parser
-   ↓
-Security Event
-   ↓
-Detection Engine
-   ↓
-Threat Intelligence / IOC Matching
-   ↓
-Alert
-   ↓
-Correlation Engine
-   ↓
-Incident
-   ↓
-Dashboard
-   ↓
-Audit Log
-```
-
----
-
-## Screenshots
-
-### Dashboard
-
-The SOC dashboard gives analysts a real-time overview of security events, alerts, incidents, MITRE ATT&CK distribution, threat intelligence metrics, and recent activity.
-
-![Dashboard](screenshots/dashboard.png)
-
-### Log Ingestion
-
-Supports single log ingestion, guided detection scenarios, and bulk processing via uploaded `.txt` files.
-
-![Log Ingestion](screenshots/log-ingestion.png)
-
-### Security Events
-
-Parsed events are normalized and displayed with event type, source IP, username, timestamp, and raw log message.
-
-![Security Events](screenshots/events.png)
-
-### Alerts
-
-Alerts include severity, risk score, MITRE ATT&CK mappings, analyst assignment, and investigation notes.
-
-![Alerts](screenshots/alerts.png)
-
-### Threat Intelligence
-
-The Threat Intelligence module manages IOCs with confidence scoring, malware family attribution, and campaign tracking.
-
-![Threat Intelligence](screenshots/threat-intelligence.png)
-
-### Incidents
-
-Related alerts are automatically correlated into incidents, giving analysts a higher-level view of malicious activity.
-
-![Incidents](screenshots/incidents.png)
-
-### Audit Logs
-
-All analyst actions are recorded to provide accountability and investigation traceability.
-
-![Audit Logs](screenshots/audit-logs.png)
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Java 21
-- Maven
-- Node.js 24+
-- npm
-- Git
-
-### Clone the Repository
+## 1️⃣ Clone the repository
 
 ```bash
-git clone https://github.com/guty09/siem-lite.git
-cd siem-lite
+git clone https://github.com/prasadkorla-04/SIET-LITE-project.git
 ```
 
-### Start the Backend
+## 2️⃣ Enter the project
 
-From the project root:
+```bash
+cd SIET-LITE-project
+```
+
+## 3️⃣ Configure PostgreSQL
+
+Create a PostgreSQL database and configure the database connection in:
+
+```text
+src/main/resources/application.properties
+```
+
+## 4️⃣ Start the backend
+
+Using Maven:
 
 ```bash
 mvn spring-boot:run
 ```
 
-The backend will be available at:
+Or use the Maven wrapper:
 
-```text
-http://localhost:8081
+### Windows
+
+```bash
+mvnw.cmd spring-boot:run
 ```
 
-### Start the Frontend
+### Linux / macOS
 
-In a separate terminal:
+```bash
+./mvnw spring-boot:run
+```
+
+## 5️⃣ Start the frontend
 
 ```bash
 cd frontend
@@ -290,146 +369,153 @@ npm install
 npm run dev
 ```
 
-The frontend will be available at:
+---
 
-```text
-http://localhost:5173
+# 🐳 Running with Docker
+
+Build and start the containers:
+
+```bash
+docker compose up --build
 ```
 
-### Swagger API Documentation
+To stop:
 
-With the backend running, visit:
-
-```text
-http://localhost:8081/swagger-ui/index.html
+```bash
+docker compose down
 ```
 
 ---
 
-## Detection Rules
+# 🧪 Example Security Event
 
-| Detection Rule | Severity | Creates Incident |
-|---|---|:---:|
-| Failed Login | Medium | ❌ |
-| Successful Login | Informational | ❌ |
-| Brute Force | High | ❌ |
-| Aggressive Brute Force | Critical | ✅ |
-| Password Spray | High | ❌ |
-| Account Compromise | Critical | ✅ |
-| Privilege Escalation | Critical | ✅ |
-| Port Scan | High | ❌ |
-| IOC Match | Critical | ✅ |
+```text
+2026-08-27 10:32:15
+USER=admin
+SOURCE_IP=192.168.1.50
+EVENT=LOGIN
+STATUS=FAILED
+```
+
+If multiple failed login attempts are detected from the same source within a configured time period, the detection engine can generate a brute-force alert.
+
+Example:
+
+```text
+ALERT TYPE : Brute Force
+SEVERITY   : HIGH
+USER       : admin
+SOURCE IP  : 192.168.1.50
+STATUS     : INVESTIGATION REQUIRED
+```
 
 ---
 
-## MITRE ATT&CK Integration
+# 📊 Example Detection Logic
 
-SIEM-Lite enriches supported detections with MITRE ATT&CK tactics and techniques to provide analysts with additional investigation context.
-
-MITRE ATT&CK mappings are displayed within alerts and dashboard visualizations, helping analysts understand attacker behavior and prioritize response efforts.
-
-Examples of detections enriched with MITRE ATT&CK context include:
-
-- Brute Force
-- Password Spray
-- Account Compromise
-- Privilege Escalation
-- IOC Match
+```text
+Failed Login
+      ↓
+Count Events
+      ↓
+Check Time Window
+      ↓
+Compare Detection Rule
+      ↓
+Rule Matched?
+   ↙          ↘
+ YES           NO
+  ↓             ↓
+Generate       Ignore /
+Alert          Continue
+  ↓
+Calculate Severity
+  ↓
+Display in Dashboard
+```
 
 ---
 
-## Threat Intelligence
+# 🔐 Security Concepts Demonstrated
 
-The Threat Intelligence module maintains Indicators of Compromise and automatically checks parsed security events against known malicious indicators.
+This project demonstrates practical cybersecurity concepts including:
 
-When an IOC match is detected, SIEM-Lite generates a high-severity alert and correlates it into an incident.
-
-### Seeded Demo IOC IPs
-
-- `192.168.1.200`
-- `45.77.10.15`
-- `203.0.113.50`
-- `198.51.100.25`
-
-### Supported IOC Types
-
-- `IP`
-- `DOMAIN`
-- `URL`
-- `FILE_HASH`
+* SIEM
+* SOC monitoring
+* Security event analysis
+* Log parsing
+* Detection engineering
+* Alert generation
+* Alert severity
+* IOC management
+* Threat intelligence
+* MITRE ATT&CK
+* Incident management
+* Authentication
+* JWT
+* REST APIs
+* Security investigation
 
 ---
 
-## Supported Log Formats
+# 🔮 Future Enhancements
 
-### Failed Login
+Potential improvements:
 
-```text
-Jul 01 18:45:12 web01 sshd[1234]: Failed password for admin from 192.168.1.100 port 51422 ssh2
-```
+* Real-time Windows Event Log collection
+* Linux Syslog integration
+* Machine-learning anomaly detection
+* Advanced correlation rules
+* Automated incident response
+* External threat-intelligence APIs
+* Email / notification alerts
+* Role-Based Access Control
+* Elasticsearch integration
+* Real-time dashboard updates
+* Automated IOC enrichment
 
-### Successful Login
+---
 
-```text
-Accepted password for admin from 192.168.1.100
-```
+# 🎓 Project Purpose
 
-### Privilege Escalation
+SIEM-Lite was developed as a cybersecurity learning project to understand how modern SIEM and SOC platforms process security events and assist analysts in identifying potential threats.
 
-```text
-sudo command executed by admin from 192.168.1.104
-```
-
-### Connection Attempt
-
-```text
-Connection attempt from 192.168.1.50 to port 22
-```
-
-### IOC Demo Logs
+The project focuses on converting raw security events into meaningful security information:
 
 ```text
-Jul 01 19:00:00 web01 sshd[9001]: Failed password for admin from 192.168.1.200 port 60001 ssh2
-Jul 01 19:05:10 web01 sshd[9002]: Failed password for backup from 45.77.10.15 port 52331 ssh2
-Jul 01 19:10:14 web01 sshd[9003]: Failed password for root from 203.0.113.50 port 40022 ssh2
-Jul 01 19:15:44 web01 sshd[9004]: Failed password for deploy from 198.51.100.25 port 44444 ssh2
-```
-
-Expected IOC flow:
-
-```text
-Raw Log
+Raw Logs
    ↓
-Security Event
+Analysis
    ↓
-IOC_MATCH Alert
+Detection
    ↓
-IOC_MATCH Incident
+Alert
+   ↓
+Severity
+   ↓
+Investigation
 ```
 
 ---
 
-## Future Improvements
+# 👨‍💻 Author
 
-- Support for additional log sources such as Syslog and Windows Event Logs
-- Persistent database support with PostgreSQL or MySQL
-- Real-time log streaming
-- Email and webhook alert notifications
-- Advanced correlation rules
-- Role-based access control
-- Dashboard customization
-- Docker Compose production deployment
+### **Prasad Korla**
 
----
+Cybersecurity & Software Development Project
 
-## Acknowledgments
-
-SIEM-Lite was inspired by enterprise SIEM platforms including Microsoft Sentinel, Splunk Enterprise Security, IBM QRadar, and Elastic Security.
-
-This project was developed as a cybersecurity portfolio application to demonstrate SOC workflows, detection engineering, threat intelligence, incident correlation, and analyst investigation concepts.
+<p align="center">
+  <strong>Made with ❤️ by Prasad Korla</strong>
+</p>
 
 ---
 
-## License
+# ⭐ Support
 
-This project is licensed under the [MIT License](LICENSE).
+If you find this project useful for learning cybersecurity or SIEM concepts, consider giving the repository a ⭐ on GitHub.
+
+---
+
+## 📜 License
+
+This project is intended primarily for educational and cybersecurity learning purposes.
